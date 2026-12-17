@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隐私政策 · 礼品卡地址速填</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 44px 20px 72px; background: #f5f5f7; color: #1d1d1f; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 15px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+    main { max-width: 780px; margin: 0 auto; padding: 40px 44px 44px; background: #ffffff; border-radius: 20px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06); }
+    .kicker { margin: 0 0 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #0071e3; }
+    h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.25; letter-spacing: -0.02em; }
+    .meta { margin: 0 0 26px; color: #6e6e73; font-size: 13px; }
+    h2 { margin: 30px 0 8px; font-size: 18px; line-height: 1.4; letter-spacing: -0.01em; }
+    p { margin: 8px 0; }
+    ul, ol { margin: 8px 0; padding-left: 22px; }
+    li { margin: 5px 0; }
+    a { color: #0066cc; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { padding: 1px 5px; border-radius: 4px; background: #f2f2f4; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+    table { width: 100%; margin: 12px 0; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 9px 10px; border: 1px solid #e5e5ea; text-align: left; vertical-align: top; }
+    th { background: #f7f7f9; font-weight: 600; white-space: nowrap; }
+    .callout { margin: 18px 0; padding: 12px 15px; border-radius: 12px; background: #f1f8ff; border: 1px solid rgba(0, 113, 227, 0.16); font-size: 14px; }
+    .en { margin-top: 36px; padding-top: 18px; border-top: 1px solid #e5e5ea; color: #55555a; font-size: 13.5px; }
+    footer { max-width: 780px; margin: 18px auto 0; padding: 0 6px; color: #86868b; font-size: 12px; text-align: center; }
+    @media (max-width: 640px) { main { padding: 26px 20px 30px; border-radius: 14px; } h1 { font-size: 24px; } th { white-space: normal; } }
+    @media print { body { padding: 0; background: #ffffff; } main { padding: 0; box-shadow: none; max-width: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="kicker">礼品卡地址速填 · Chrome 扩展</p>
+    <h1>隐私政策</h1>
+    <p class="meta">生效日期：2026 年 12 月 16 日 · 最近更新：2026 年 12 月 16 日</p>
+
+    <p>本隐私政策说明「礼品卡地址速填」（以下简称"本扩展"）在您安装和使用 Chrome 扩展时如何处理信息。我们遵循数据最小化原则：<strong>您填写的地址与联系方式只保存在您自己的浏览器里，不会上传到我们的服务器。</strong></p>
+
+    <div class="callout">一句话版本：地址资料只存本机；只有购买授权后激活/复核时，才会把授权码发送给支付服务商或授权校验接口；没有埋点、没有广告、没有远程代码。</div>
+
+    <h2>1. 我们处理哪些信息</h2>
+    <table>
+      <thead>
+        <tr><th>信息</th><th>用途</th><th>存放位置 / 是否上传</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>美国账单地址与联系方式（名、姓、街道、公寓/套间、ZIP、城市、州、邮箱、电话）</td>
+          <td>在您点击「保存地址」或「一键填入当前页」时保存，并在 Apple 结账页的 Billing Address 表单中自动填入</td>
+          <td>仅保存在本机 <code>chrome.storage.local</code>（明文、不同步）。<strong>不会上传</strong>，我们不运营接收这些资料的服务器。</td>
+        </tr>
+        <tr>
+          <td>尚未保存的填写草稿（输入中的地址与联系方式）</td>
+          <td>Chrome 扩展弹窗在失去焦点时会自动关闭；为避免您切换窗口复制内容后重新打开时已填内容丢失，扩展会在您输入时自动暂存草稿，下次打开弹窗自动恢复；点击「保存地址」或「一键填入当前页」保存资料后清除</td>
+          <td>仅保存在本机 <code>chrome.storage.local</code>（与已保存的地址同一存储区域，明文、不同步、<strong>不上传</strong>），最长保留 30 天。</td>
+        </tr>
+        <tr>
+          <td>授权码、随机实例标识（部分支付平台在激活时生成）、激活与复核时间</td>
+          <td>购买授权后激活、定期复核授权是否有效（例如识别退款、拒付、停用）</td>
+          <td>授权码与激活记录保存在本机；激活和复核时会把授权码（部分平台另含随机实例 ID）发送给下方第 3 条所述的支付服务商或授权校验接口。</td>
+        </tr>
+        <tr>
+          <td>试用计数（成功一键填入的次数）</td>
+          <td>判断免费试用是否用完</td>
+          <td>仅保存在本机，不上传。</td>
+        </tr>
+        <tr>
+          <td>扩展版本、显示授权状态所需的邮箱/购买时间（若支付平台返回）</td>
+          <td>在「授权与关于」面板中向您展示授权信息</td>
+          <td>仅保存在本机；邮箱与购买时间由支付平台在校验授权时返回。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. 我们不收集的信息</h2>
+    <ul>
+      <li><strong>不读取、不保存、不填写</strong>银行卡号、有效期、安全码（CVV），也不接触任何支付凭据；扩展只处理账单地址和联系方式字段。</li>
+      <li>不收集浏览历史、Cookie、搜索记录、位置、通讯录、健康等数据，不进行用户画像、广告投放或跨站跟踪。</li>
+      <li>不内置统计/分析 SDK，不加载任何远程代码或可执行脚本。</li>
+      <li>扩展的内容脚本只在 Apple 结账页（<code>*.store.apple.com/shop/checkout*</code> 与 <code>www.apple.com/shop/checkout*</code>）运行；字段匹配完全在您的浏览器内完成，页面内容不会被发送出去。</li>
+      <li>我们不会出售、出租或与任何第三方交换您的个人信息。</li>
+    </ul>
+
+    <h2>3. 第三方服务</h2>
+    <p>为完成授权校验，本扩展会在您激活授权或到达复核周期时，向当前版本配置的授权服务发送必要的最少信息：</p>
+    <ul>
+      <li><strong>支付平台（Creem、Gumroad、Lemon Squeezy 或自建授权接口之一）</strong>：发送授权码与产品标识（部分平台另含随机实例 ID，用于识别设备），用于确认授权是否有效。支付平台的隐私政策适用于其自身处理的数据（如购买者邮箱、支付信息）。</li>
+      <li><strong>开发者自建的授权校验接口（如当前版本配置）</strong>：仅发送授权码、随机实例标识、产品标识与扩展版本号，用于返回授权是否有效。</li>
+      <li><strong>Chrome 应用商店（Google）</strong>：您通过商店安装、更新扩展时，由 Google 按其政策处理相关数据。</li>
+    </ul>
+    <p>当前版本实际使用的授权服务商名称，会在购买页面以及扩展的「授权与关于」面板中向您说明。除此之外，本扩展不向其他第三方发送数据。</p>
+
+    <h2>4. 数据保存与删除</h2>
+    <ul>
+      <li>地址资料、试用计数和授权记录保存在本机 Chrome 中，直到您删除扩展、清除扩展数据或重置浏览器。</li>
+      <li>您可以在弹窗里随时修改并覆盖已保存的地址；在扩展管理中清除数据或卸载扩展会删除本机保存的全部信息。</li>
+      <li>授权校验服务商处的购买与校验记录，按其隐私政策和适用法律保存。如您希望查询、更正或删除这些记录，可通过下方联系方式联系我们，我们会协助您向服务商提出请求。</li>
+    </ul>
+
+    <h2>5. 您的权利</h2>
+    <p>依据适用的数据保护法律（例如《中华人民共和国个人信息保护法》、GDPR 等），您有权访问、更正、删除您的个人信息，撤回同意，或获取一份副本。由于地址资料只保存在您的设备上，您可以直接在弹窗中查看和修改，或通过卸载扩展完成删除。对于授权校验过程中涉及的数据，可通过联系方式提出请求。</p>
+
+    <h2>6. 数据安全</h2>
+    <p>地址资料以明文保存在本机 Chrome 的扩展存储中（Chrome 不对其额外加密）。这说明它仅适合在您本人控制的设备上使用，请不要在公共电脑上保存地址。授权校验请求通过 HTTPS 传输；授权码只保存在本机与支付服务商之间。</p>
+
+    <h2>7. 扩展权限说明</h2>
+    <table>
+      <thead><tr><th>权限</th><th>用途</th></tr></thead>
+      <tbody>
+        <tr><td><code>storage</code></td><td>在本机保存地址资料、试用计数与授权信息</td></tr>
+        <tr><td><code>activeTab</code></td><td>在您点开弹窗时判断当前标签页是否为 Apple 结账页</td></tr>
+        <tr><td><code>scripting</code></td><td>对安装扩展前就已打开的 Apple 结账页按需注入内容脚本</td></tr>
+        <tr><td>Apple 域名（<code>*.store.apple.com</code>、<code>www.apple.com/shop/checkout*</code>）</td><td>仅在 Apple 结账页运行自动填充脚本</td></tr>
+        <tr><td>授权服务域名（如 <code>api.creem.io</code>、<code>api.gumroad.com</code>、<code>api.lemonsqueezy.com</code> 或开发者自建校验接口）</td><td>仅在激活或复核授权时发送授权校验请求</td></tr>
+      </tbody>
+    </table>
+
+    <h2>8. 儿童隐私</h2>
+    <p>本扩展面向具备完全民事行为能力的成年人，不面向 13 周岁以下儿童，也不会主动收集儿童的个人信息。</p>
+
+    <h2>9. 政策更新</h2>
+    <p>如果本扩展的功能或数据处理方式发生变化，我们会更新本页面并修改顶部"最近更新"日期；涉及重大变化时，会在扩展内或商店更新说明中提示。继续使用即表示您接受更新后的政策。</p>
+
+    <h2>10. 联系我们</h2>
+    <p>如对本政策或数据处理有任何疑问、请求或投诉，请通过 Chrome 应用商店中本扩展详情页的<strong>「支持」</strong>入口，或购买凭证/购买页面提供的邮箱联系我们。我们会在 15 个工作日内答复。</p>
+
+    <p class="en"><strong>English summary:</strong> Gift Card Address Autofill stores the billing address and contact details you enter locally in your browser (<code>chrome.storage.local</code>) and never uploads them. When you activate or periodically re-validate a license, the license key (and, where the provider uses one, a random instance ID) is sent to the configured payment/license provider (Creem, Gumroad, Lemon Squeezy, or the developer's license endpoint) solely to verify the purchase. The extension does not read, store, or fill card numbers, expiry dates, or CVVs, does not use analytics or ads, and does not load remote code. You can delete all locally stored data by editing/clearing it in the popup or by uninstalling the extension. For privacy requests, contact us through the Support link on the Chrome Web Store listing.</p>
+  </main>
+  <footer>礼品卡地址速填 · 本扩展为独立开发产品，与 Apple Inc. 无关联，也未获其认可或授权。Apple、Apple Gift Card 是 Apple Inc. 在美国及其他国家和地区的商标。</footer>
+</body>
+</html>

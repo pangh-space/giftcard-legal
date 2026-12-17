@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>礼品卡地址速填 · 在 Apple 美区结账页一键填入账单地址</title>
+  <meta name="description" content="礼品卡地址速填是一个 Chrome 扩展：保存一次美国账单地址，在 Apple 美区结账页点一下即可填入。免费试用 10 次，完整版 $3.99 一次买断。">
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f5f5f7; color: #1d1d1f; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    a { color: #0071e3; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 22px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; font-size: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; color: #1d1d1f; text-decoration: none; }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    nav a { margin-left: 18px; text-decoration: none; color: #424245; }
+    nav a:hover { color: #0071e3; }
+    .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; padding: 34px 0 54px; }
+    .kicker { color: #0071e3; font-weight: 600; font-size: 13px; letter-spacing: 0.04em; margin: 0 0 8px; }
+    h1 { margin: 0 0 14px; font-size: 38px; line-height: 1.2; letter-spacing: -0.02em; }
+    .lead { margin: 0 0 24px; color: #515154; font-size: 17px; }
+    .cta { display: inline-flex; align-items: center; justify-content: center; padding: 13px 24px; border-radius: 12px; background: #0071e3; color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; box-shadow: 0 8px 20px rgba(0, 113, 227, 0.22); }
+    .cta:hover { background: #0077ed; }
+    .price-note { display: inline-block; margin-left: 14px; color: #6e6e73; font-size: 13.5px; vertical-align: middle; }
+    .hero-card { padding: 14px; border-radius: 22px; background: #fff; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.09); }
+    .hero-card img { width: 100%; height: auto; border-radius: 14px; display: block; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-bottom: 46px; }
+    .card { padding: 22px 20px; border-radius: 18px; background: #fff; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.05); }
+    .card h3 { margin: 0 0 8px; font-size: 16px; }
+    .card p { margin: 0; color: #6e6e73; font-size: 14px; }
+    section.block { padding: 38px 0; border-top: 1px solid #e5e5ea; }
+    section.block h2 { margin: 0 0 14px; font-size: 24px; letter-spacing: -0.015em; }
+    .steps { margin: 0; padding-left: 20px; color: #424245; }
+    .steps li { margin: 8px 0; }
+    .price-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 26px 24px; border-radius: 20px; background: #fff; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.05); }
+    .price-box .amount { font-size: 30px; font-weight: 700; margin: 0; }
+    .price-box .sub { margin: 4px 0 0; color: #6e6e73; font-size: 14px; }
+    .faq { margin: 0; }
+    .faq dt { font-weight: 600; margin-top: 16px; }
+    .faq dd { margin: 4px 0 0; color: #515154; font-size: 14.5px; }
+    footer { border-top: 1px solid #e5e5ea; padding: 26px 0 40px; color: #86868b; font-size: 12.5px; }
+    footer .links { margin-bottom: 10px; }
+    footer .links a, footer .links span { margin-right: 16px; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 26px; padding-top: 14px; }
+      h1 { font-size: 30px; }
+      .cards { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./"><img src="icon128.png" alt="" width="30" height="30">礼品卡地址速填</a>
+      <nav>
+        <a href="#how">怎么用</a>
+        <a href="#pricing">价格</a>
+        <a href="#faq">常见问题</a>
+        <a href="privacy-policy.html">隐私政策</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div>
+          <p class="kicker">Chrome 扩展 · 美国站账单地址</p>
+          <h1>在 Apple 美区结账页，<br>点一下填完账单地址</h1>
+          <p class="lead">把美国账单地址、收件人姓名、邮箱和电话保存一次，之后在 Apple 官网礼品卡结账的 Billing Address 步骤，点一下扩展图标就能全部自动填入。输入 ZIP 自动带出城市和州，不用再查字段含义、不用反复复制粘贴。</p>
+          <a class="cta" id="buyLink" href="__PURCHASE_URL__">购买完整版</a>
+          <span class="price-note">$3.99 一次买断 · 先免费试用 10 次</span>
+        </div>
+        <div class="hero-card">
+          <img src="screenshot-popup.png" alt="礼品卡地址速填扩展弹窗界面" width="1280" height="800" loading="lazy">
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h3>只填地址，不碰银行卡</h3>
+          <p>只写入姓名、街道、ZIP、城市/州、邮箱与电话 8 个字段；永不读取、保存或填写卡号、有效期、CVV，也不会替你点击继续或下单。</p>
+        </div>
+        <div class="card">
+          <h3>数据只留在本机</h3>
+          <p>地址与联系方式明文保存在浏览器本地存储，不上传、不同步；没有统计、没有广告、不加载远程代码。唯一联网是激活/复核授权码。</p>
+        </div>
+        <div class="card">
+          <h3>切走窗口也不丢内容</h3>
+          <p>扩展弹窗失焦会自动关闭；输入中的内容会自动暂存为草稿，重新点开图标自动恢复，保存地址后草稿清除。</p>
+        </div>
+      </div>
+
+      <section class="block" id="how">
+        <h2>怎么用</h2>
+        <ol class="steps">
+          <li>在 Chrome 应用商店搜索「礼品卡地址速填」（名称以商店页面为准），点击「添加至 Chrome」。</li>
+          <li>点击工具栏里的扩展图标，填写一次你的美国账单地址与联系方式，点「保存地址」。输入 ZIP 会自动识别城市和州，也可以手动填写。</li>
+          <li>打开 Apple 美国官网结账页（Billing Address 步骤），点扩展图标，再点「一键填入当前页」。</li>
+          <li>核对页面内容后手动完成付款。首次使用可免费体验 10 次一键填入；本地演示页不计次数。</li>
+        </ol>
+      </section>
+
+      <section class="block" id="pricing">
+        <h2>价格</h2>
+        <div class="price-box">
+          <div>
+            <p class="amount">$3.99 <span style="font-size:15px;font-weight:500;color:#6e6e73">美元 · 一次买断</span></p>
+            <p class="sub">先免费试用 10 次。购买后收到授权码，在扩展的「授权与关于」面板粘贴激活，之后不限次数使用，无订阅、无月费。</p>
+          </div>
+          <div>
+            <a class="cta" href="__PURCHASE_URL__">购买授权码</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="faq">
+        <h2>常见问题</h2>
+        <dl class="faq">
+          <dt>购买后在哪里拿到授权码？</dt>
+          <dd>付款成功页面会显示授权码，同时发送到你的付款邮箱；也可以在 Creem 客户门户（<a href="https://www.creem.io/my-orders/login" rel="noopener" target="_blank">creem.io/my-orders/login</a>）用付款邮箱登录查看。</dd>
+          <dt>支持其他国家或地区的 Apple 商店吗？</dt>
+          <dd>目前只支持 Apple 美国站的结账页，ZIP 与州名、电话格式都按美国站设计。</dd>
+          <dt>退款后授权会怎样？</dt>
+          <dd>退款、拒付或被停用后，授权会在下一次联网复核时失效。退款政策以购买页面及服务条款为准。详细说明见<a href="terms-of-service.html">服务条款</a>。</dd>
+          <dt>这是 Apple 官方产品吗？</dt>
+          <dd>不是。本产品是独立开发的第三方工具，与 Apple Inc. 无关联，也未获其认可或授权。Apple、Apple Gift Card 是 Apple Inc. 的商标。</dd>
+        </dl>
+      </section>
+    </main>
+
+    <footer>
+      <div class="links">
+        <a href="privacy-policy.html">隐私政策</a>
+        <a href="terms-of-service.html">服务条款</a>
+        <a href="mailto:179896854@qq.com">联系我们：179896854@qq.com</a>
+      </div>
+      <div>礼品卡地址速填 · 独立开发产品，与 Apple Inc. 无关联，也未获其认可或授权。Apple、Apple Gift Card 是 Apple Inc. 在美国及其他国家和地区的商标。</div>
+    </footer>
+  </div>
+</body>
+</html>
